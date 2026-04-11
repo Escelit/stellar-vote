@@ -39,7 +39,7 @@ jobs:
         working-directory: contract
 
       - name: Build (WASM)
-        run: cargo build --target wasm32-unknown-unknown --release
+        run: cargo build --target wasm32-unknown-unknown --release --no-default-features
         working-directory: contract
 
       - name: Clippy
