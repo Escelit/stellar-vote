@@ -1,92 +1,149 @@
 # StellarVote
 
-A decentralized voting platform built on the [Stellar](https://stellar.org) blockchain using Soroban smart contracts and a NestJS backend.
+> Decentralized, transparent voting on the [Stellar](https://stellar.org) blockchain.
+
+[![Backend CI](https://github.com/cybermax4200/stellar-vote/actions/workflows/backend.yml/badge.svg)](https://github.com/cybermax4200/stellar-vote/actions/workflows/backend.yml)
+[![Contract CI](https://github.com/cybermax4200/stellar-vote/actions/workflows/contract.yml/badge.svg)](https://github.com/cybermax4200/stellar-vote/actions/workflows/contract.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
+
+StellarVote lets anyone create and participate in elections where every vote is recorded on the Stellar blockchain — publicly verifiable, tamper-proof, and auditable by anyone with a transaction hash.
+
+---
 
 ## How it works
 
-- Elections are created and managed via a Soroban smart contract on Stellar testnet
-- The NestJS backend handles auth, user management, and bridges the frontend to the contract
-- Votes are cast on-chain, ensuring transparency and immutability
+1. A user registers and gets a Stellar keypair generated and encrypted server-side
+2. An election creator deploys an election to the Soroban smart contract
+3. Voters cast votes on-chain via the NestJS API
+4. Anyone can verify any vote independently using the transaction hash on [stellar.expert](https://stellar.expert)
 
-## Prerequisites
+```
+User → NestJS API → Soroban Contract (Stellar Testnet)
+              ↓
+         PostgreSQL (user accounts, vote history)
+```
 
-- [Node.js](https://nodejs.org) v18+
-- [Rust](https://rustup.rs) + `wasm32-unknown-unknown` target (for contract)
-- [Docker](https://docs.docker.com/get-docker/) (for local Postgres)
-- [Stellar CLI](https://developers.stellar.org/docs/tools/developer-tools/cli/install-cli) (for contract deployment)
+---
+
+## Project structure
+
+```
+stellar-vote/
+├── backend/        # NestJS REST API (auth, voting, Stellar relay)
+├── contract/       # Soroban smart contract (Rust)
+├── specs/          # Requirements, design, and task docs
+└── .github/        # CI workflows, issue and PR templates
+```
+
+---
 
 ## Quick start
 
+### Prerequisites
+
+- [Node.js](https://nodejs.org) v18+
+- [Docker](https://docs.docker.com/get-docker/)
+- [Rust](https://rustup.rs) + `wasm32-unknown-unknown` target _(contract only)_
+- [Stellar CLI](https://developers.stellar.org/docs/tools/developer-tools/cli/install-cli) _(contract deployment only)_
+
+### Run locally
+
 ```bash
-# 1. Clone the repo
-git clone https://github.com/your-org/stellar-vote.git
+# 1. Clone
+git clone https://github.com/cybermax4200/stellar-vote.git
 cd stellar-vote
 
-# 2. Run the setup script (generates secrets, sets up .env)
+# 2. Generate secrets and set up .env
 ./setup.sh
 
 # 3. Start Postgres
 docker compose up -d
 
-# 4. Install backend dependencies
-cd backend && npm install
-
-# 5. Start the backend
-npm run start:dev
+# 4. Install and start the backend
+cd backend && npm install && npm run start:dev
 ```
 
-The API will be available at `http://localhost:3000`.
-Swagger docs at `http://localhost:3000/api`.
+- API: `http://localhost:3000/api/v1`
+- Swagger: `http://localhost:3000/api/docs`
+
+---
+
+## API overview
+
+| Method | Endpoint                         | Auth | Description                        |
+| ------ | -------------------------------- | ---- | ---------------------------------- |
+| POST   | `/api/v1/auth/register`          | —    | Register and get a Stellar keypair |
+| POST   | `/api/v1/auth/login`             | —    | Login and get JWT                  |
+| GET    | `/api/v1/auth/me`                | JWT  | Get your profile                   |
+| POST   | `/api/v1/voting/elections`       | JWT  | Create an election                 |
+| POST   | `/api/v1/voting/cast`            | JWT  | Cast a vote                        |
+| GET    | `/api/v1/stellar/network-status` | —    | Check Stellar network              |
+| GET    | `/api/v1/health`                 | —    | Health check                       |
+
+Full interactive docs at `http://localhost:3000/api/docs` (Swagger UI).
+
+---
 
 ## Environment variables
 
-All config lives in `backend/.env`. The `setup.sh` script handles the boilerplate — you only need to fill in your Stellar keys manually.
+`setup.sh` auto-generates secrets. You only need to fill in your Stellar keys.
 
-| Variable                    | Description                                         |
-| --------------------------- | --------------------------------------------------- |
-| `STELLAR_MASTER_SECRET_KEY` | Stellar account secret key (starts with `S`)        |
-| `STELLAR_MASTER_PUBLIC_KEY` | Stellar account public key (starts with `G`)        |
-| `SOROBAN_CONTRACT_ID`       | Deployed Soroban contract ID (starts with `C`)      |
-| `DATABASE_URL`              | Postgres connection string                          |
-| `ENCRYPTION_KEY`            | 64-char hex string — auto-generated by setup script |
-| `JWT_SECRET`                | JWT signing secret — auto-generated by setup script |
+| Variable                    | Auto-generated | Description                                 |
+| --------------------------- | -------------- | ------------------------------------------- |
+| `ENCRYPTION_KEY`            | ✅             | AES-256-GCM key for encrypting private keys |
+| `JWT_SECRET`                | ✅             | JWT signing secret                          |
+| `DATABASE_URL`              | ✅             | Postgres connection string                  |
+| `STELLAR_MASTER_SECRET_KEY` | ❌             | Your Stellar account secret key (`S...`)    |
+| `STELLAR_MASTER_PUBLIC_KEY` | ❌             | Your Stellar account public key (`G...`)    |
+| `SOROBAN_CONTRACT_ID`       | ❌             | Deployed contract ID (`C...`)               |
 
-### Getting a Stellar testnet keypair
+### Get a free testnet keypair
 
 1. Go to [Stellar Laboratory](https://laboratory.stellar.org/#account-creator?network=test)
-2. Click "Generate Keypair"
-3. Click "Fund account on testnet" to get test XLM
-4. Copy the public and secret keys into `backend/.env`
+2. Generate a keypair and fund it with test XLM
+3. Paste the keys into `backend/.env`
+
+---
 
 ## Smart contract
 
-The Soroban contract lives in `contract/`. To build it:
+The Soroban contract in `contract/` handles all on-chain logic: election creation, state transitions, vote casting, and tally tracking.
 
 ```bash
-cd contract
-cargo build
-```
+# Build
+cd contract && cargo build
 
-To deploy to testnet (requires Stellar CLI):
+# Test
+cargo test
 
-```bash
+# Deploy to testnet (requires Stellar CLI)
 stellar contract deploy \
-  --wasm target/wasm32-unknown-unknown/release/contract.wasm \
+  --wasm target/wasm32-unknown-unknown/release/stellar_vote.wasm \
   --source <your-secret-key> \
   --network testnet
 ```
 
-Copy the output contract ID into `SOROBAN_CONTRACT_ID` in `backend/.env`.
+Paste the output contract ID into `SOROBAN_CONTRACT_ID` in `backend/.env`.
+
+---
 
 ## Contributing
 
-1. Fork the repo
-2. Create a feature branch: `git checkout -b feat/your-feature`
-3. Commit your changes
-4. Open a pull request
+StellarVote is actively looking for contributors. There are **180 open issues** across all skill levels — backend, smart contract, testing, DevOps, and frontend.
 
-Please open an issue first for major changes so we can discuss the approach.
+Browse issues labeled [`good first issue`](../../issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) to get started.
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for the full workflow.
+
+---
+
+## Security
+
+Found a vulnerability? Please report it privately — see [SECURITY.md](./SECURITY.md).
+
+---
 
 ## License
 
-MIT
+MIT — see [LICENSE](./LICENSE).
