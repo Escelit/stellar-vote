@@ -67,6 +67,10 @@ jobs:
           STELLAR_MASTER_SECRET_KEY: SAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
           STELLAR_MASTER_PUBLIC_KEY: GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF
 
+      - name: Lint
+        run: npm run lint
+        working-directory: backend
+
       - name: Security audit
         run: npm audit --audit-level=high
         working-directory: backend
