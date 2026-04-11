@@ -42,7 +42,7 @@ stellar-vote/
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org) v18+
+- [Node.js](https://nodejs.org) v20+
 - [Docker](https://docs.docker.com/get-docker/)
 - [Rust](https://rustup.rs) + `wasm32-unknown-unknown` target _(contract only)_
 - [Stellar CLI](https://developers.stellar.org/docs/tools/developer-tools/cli/install-cli) _(contract deployment only)_

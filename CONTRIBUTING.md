@@ -38,7 +38,7 @@ Each issue includes a suggested branch name, step-by-step execution guide, and a
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org) v18+
+- [Node.js](https://nodejs.org) v20+
 - [Docker](https://docs.docker.com/get-docker/)
 - [Rust](https://rustup.rs) _(contract work only)_
 
