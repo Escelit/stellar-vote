@@ -24,4 +24,4 @@ Thumbs.db
 .idea/
 
 # Kiro
-.kiro/specs/**/.config.kiro
+.kiro/
