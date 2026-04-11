@@ -10,7 +10,7 @@
 
 Please **do not** open a public issue for security vulnerabilities.
 
-Instead, report them privately by emailing the maintainers or using [GitHub's private vulnerability reporting](../../security/advisories/new).
+Instead, report them privately by emailing [solapromise11@gmail.com](mailto:solapromise11@gmail.com) or using [GitHub's private vulnerability reporting](../../security/advisories/new).
 
 Include:
 
