@@ -1,6 +1,9 @@
 #![no_std]
 
-use soroban_sdk::{contract, contracterror, contractimpl, contracttype, symbol_short, Address, Env, Map, String, Vec};
+use soroban_sdk::{
+    contract, contracterror, contractimpl, contracttype, symbol_short, Address, Env, Map, String,
+    Vec,
+};
 
 #[contracterror]
 #[derive(Copy, Clone, Debug, PartialEq)]
@@ -117,11 +120,7 @@ impl VotingContract {
         Ok(election_id)
     }
 
-    pub fn open_election(
-        env: Env,
-        caller: Address,
-        election_id: u32,
-    ) -> Result<(), ContractError> {
+    pub fn open_election(env: Env, caller: Address, election_id: u32) -> Result<(), ContractError> {
         caller.require_auth();
 
         let mut election: Election = env

@@ -38,6 +38,10 @@ jobs:
         run: cargo test
         working-directory: contract
 
+      - name: Check formatting
+        run: cargo fmt -- --check
+        working-directory: contract
+
       - name: Build (WASM)
         run: cargo build --target wasm32-unknown-unknown --release --no-default-features
         working-directory: contract
