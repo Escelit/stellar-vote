@@ -103,7 +103,7 @@ impl VotingContract {
 
         let mut tally: Map<u32, u32> = Map::new(&env);
         for i in 0..candidates.len() {
-            tally.set(i as u32, 0u32);
+            tally.set(i, 0u32);
         }
         env.storage()
             .persistent()
@@ -207,7 +207,7 @@ impl VotingContract {
             ElectionState::Open => {}
         }
 
-        if candidate_index >= election.candidates.len() as u32 {
+        if candidate_index >= election.candidates.len() {
             return Err(ContractError::CandidateOutOfRange);
         }
 
