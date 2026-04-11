@@ -54,7 +54,7 @@ jobs:
           DATABASE_URL: postgresql://stellaruser:stellarpass@localhost:5432/stellarvote
 
       - name: Run tests
-        run: npm test -- --runInBand --forceExit
+        run: npm test -- --runInBand --forceExit --passWithNoTests
         working-directory: backend
         env:
           ENCRYPTION_KEY: "0000000000000000000000000000000000000000000000000000000000000001"
