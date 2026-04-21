@@ -2,8 +2,8 @@
 
 > Decentralized, transparent voting on the [Stellar](https://stellar.org) blockchain.
 
-[![Backend CI](https://github.com/cybermax4200/stellar-vote/actions/workflows/backend.yml/badge.svg)](https://github.com/cybermax4200/stellar-vote/actions/workflows/backend.yml)
-[![Contract CI](https://github.com/cybermax4200/stellar-vote/actions/workflows/contract.yml/badge.svg)](https://github.com/cybermax4200/stellar-vote/actions/workflows/contract.yml)
+[![Backend CI](https://github.com/Escelit/stellar-vote/actions/workflows/backend.yml/badge.svg)](https://github.com/Escelit/stellar-vote/actions/workflows/backend.yml)
+[![Contract CI](https://github.com/Escelit/stellar-vote/actions/workflows/contract.yml/badge.svg)](https://github.com/Escelit/stellar-vote/actions/workflows/contract.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 
@@ -51,7 +51,7 @@ stellar-vote/
 
 ```bash
 # 1. Clone
-git clone https://github.com/cybermax4200/stellar-vote.git
+git clone https://github.com/Escelit/stellar-vote.git
 cd stellar-vote
 
 # 2. Generate secrets and set up .env

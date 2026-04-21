@@ -46,7 +46,7 @@ Each issue includes a suggested branch name, step-by-step execution guide, and a
 
 ```bash
 # 1. Fork and clone
-git clone https://github.com/YOUR_USERNAME/stellar-vote.git
+git clone https://github.com/Escelit/stellar-vote.git
 cd stellar-vote
 
 # 2. Set up environment (auto-generates secrets)
