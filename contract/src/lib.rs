@@ -24,7 +24,7 @@ pub enum ContractError {
 }
 
 #[contracttype]
-#[derive(Clone, PartialEq)]
+#[derive(Clone, PartialEq, Debug)]
 pub enum ElectionState {
     Pending,
     Open,
@@ -263,3 +263,5 @@ impl VotingContract {
             .has(&DataKey::Vote(election_id, voter))
     }
 }
+
+mod test;
